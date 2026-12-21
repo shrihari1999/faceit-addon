@@ -91,18 +91,28 @@ chrome.runtime.onMessage.addListener(
                     }
                 });
             }
+            else if(request.data == 'sync-mute'){
+                // audio settings changed in the popup: mute only while a custom alert will play
+                chrome.storage.local.get(['customAudioDataUrl', 'audioEnabled'], (result) => {
+                    const audioEnabled = result.audioEnabled !== undefined ? result.audioEnabled : true;
+                    const shouldMute = Boolean(audioEnabled && result.customAudioDataUrl);
+                    chrome.tabs.update(sender.tab.id, { muted: shouldMute });
+                });
+            }
             else{
-                chrome.offscreen.closeDocument()
+                chrome.offscreen.closeDocument().catch(() => {})
             }
         }
         else if(request.type == 'comments-first'){
             getSteamComments(request.data.profile, true)
-            .then((x) => sendResponse(x))
+            .then(sendResponse)
+            .catch(() => sendResponse(null))
             return true
         }
         else if(request.type == 'comments'){
             getSteamComments(request.data.profile, false, request.data.totalPages)
             .then(sendResponse)
+            .catch(() => sendResponse(null))
             return true
         }
     }
