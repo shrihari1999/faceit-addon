@@ -28,7 +28,8 @@ Click the extension icon in your browser toolbar to open settings. From there yo
 
 - All data processing happens locally in your browser
 - API calls are made directly to FACEIT and Steam — no data passes through any third-party server
-- No personal data is collected or stored beyond your own extension settings
+- Only your extension settings are stored, locally in your browser
+- See the full [Privacy Policy](PRIVACY.md)
 
 ## Limitations
 
